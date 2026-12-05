@@ -1,0 +1,36 @@
+name: CI bt-connect-shortcut
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bt-connect-shortcut/**'
+      - '.github/workflows/ci-bt-connect-shortcut.yml'
+  pull_request:
+    paths:
+      - 'bt-connect-shortcut/**'
+      - '.github/workflows/ci-bt-connect-shortcut.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: bt-connect-shortcut
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - run: ./gradlew test lint assembleDebug

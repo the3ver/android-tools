@@ -17,6 +17,19 @@ Requirements: JDK 17+ (`JAVA_HOME`), Android SDK (`ANDROID_HOME`) with `platform
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+## Releases and installation
+
+Signed APKs are attached to the [GitHub releases](https://github.com/the3ver/Android-tools/releases) (tags `bt-connect-shortcut-v<X.Y.Z>`). Download `bt-connect-shortcut-<version>.apk` on the phone and install it (allow installing from unknown sources once), or use `adb install -r bt-connect-shortcut-<version>.apk`.
+
+To publish a release: raise `versionName` and `versionCode` in `app/build.gradle.kts`, commit, then push a matching tag:
+
+```
+git tag bt-connect-shortcut-v0.1.2
+git push origin bt-connect-shortcut-v0.1.2
+```
+
+The workflow `.github/workflows/release-bt-connect-shortcut.yml` aborts if the tag does not match `versionName`. It signs with the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_PASSWORD`. Locally, `assembleRelease` signs only when `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` are set; otherwise it produces an unsigned APK.
+
 ## Structure
 
 - `DetailsLink`: pure logic (address check, decision), JUnit tests in `app/src/test`.
@@ -41,6 +54,19 @@ Voraussetzungen: JDK 17+ (`JAVA_HOME`), Android SDK (`ANDROID_HOME`) mit `platfo
 ./gradlew test lint assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
+### Releases und Installation
+
+Signierte APKs hängen an den [GitHub-Releases](https://github.com/the3ver/Android-tools/releases) (Tags `bt-connect-shortcut-v<X.Y.Z>`). `bt-connect-shortcut-<version>.apk` auf dem Handy herunterladen und installieren (Installation aus unbekannten Quellen einmal erlauben) oder `adb install -r bt-connect-shortcut-<version>.apk`.
+
+Release veröffentlichen: `versionName` und `versionCode` in `app/build.gradle.kts` erhöhen, committen, dann passenden Tag pushen:
+
+```
+git tag bt-connect-shortcut-v0.1.2
+git push origin bt-connect-shortcut-v0.1.2
+```
+
+Der Workflow `.github/workflows/release-bt-connect-shortcut.yml` bricht ab, wenn der Tag nicht zu `versionName` passt. Er signiert mit den Repository-Secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` und `ANDROID_KEY_PASSWORD`. Lokal signiert `assembleRelease` nur, wenn `ANDROID_KEYSTORE_PATH`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` und `ANDROID_KEY_PASSWORD` gesetzt sind, sonst entsteht ein unsigniertes APK.
 
 ### Aufbau
 
