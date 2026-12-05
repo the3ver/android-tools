@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">BT Shortcut</string>
+    <string name="hint">Gerät antippen, um ein Icon auf dem Homescreen abzulegen. Das Icon öffnet die Gerätedetails, dort einmal auf Verbinden tippen.</string>
+    <string name="permission_needed">Die App braucht die Berechtigung für Geräte in der Nähe, um gekoppelte Geräte zu lesen.</string>
+    <string name="no_devices">Keine gekoppelten Geräte.</string>
+    <string name="bluetooth_off_list">Bluetooth ist aus. Einschalten, um gekoppelte Geräte zu sehen.</string>
+    <string name="pin_unsupported">Der Launcher unterstützt keine angehefteten Shortcuts.</string>
+    <string name="bluetooth_off">Bluetooth ist aus</string>
+    <string name="not_paired">Gerät ist nicht mehr gekoppelt</string>
+    <string name="invalid_shortcut">Shortcut ungültig, bitte neu anlegen</string>
+    <string name="details_unavailable">Gerätedetails nicht erreichbar, öffne Bluetooth-Einstellungen</string>
 </resources>
