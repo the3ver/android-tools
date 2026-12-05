@@ -1,4 +1,4 @@
-# Android-tools
+# android-tools
 
 - Jedes Tool ist ein eigenes Gradle-Projekt im eigenen Unterordner. Bauen und testen im Tool-Ordner: `./gradlew test lint assembleDebug`.
 - SDK: `ANDROID_HOME=~/.local/android-sdk`, JDK aus `JAVA_HOME`.

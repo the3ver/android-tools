@@ -1,6 +1,6 @@
 [Zur deutschen Version](#deutsch)
 
-# Android-tools
+# android-tools
 
 Small Android apps for personal use. Each tool is a separate Gradle project in its own folder.
 
